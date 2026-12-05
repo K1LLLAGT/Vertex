@@ -5,6 +5,8 @@ import android.system.Os
 import android.system.OsConstants
 import android.system.StructPollfd
 import com.vertex.terminal.engine.pty.api.ExitStatus
+import com.vertex.terminal.engine.pty.api.ProcessLifecycle
+import com.vertex.terminal.engine.pty.api.PtyProcess
 import java.io.FileDescriptor
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
@@ -12,7 +14,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-internal class ProcessReaper @Inject constructor() {
+internal class ProcessReaper @Inject constructor() : ProcessLifecycle {
 
     private data class Entry(
         val process: PtyProcessImpl,
@@ -32,17 +34,18 @@ internal class ProcessReaper @Inject constructor() {
     @Volatile
     private var wakeWriteFd: FileDescriptor? = null
 
-    fun register(process: PtyProcessImpl, onExit: (ExitStatus) -> Unit) {
-        entries[process.pid] = Entry(process, onExit)
+    override fun register(process: PtyProcess, onExit: (ExitStatus) -> Unit) {
+        val impl = process as PtyProcessImpl
+        entries[impl.pid] = Entry(impl, onExit)
         wake()
     }
 
-    fun unregister(pid: Long) {
+    override fun unregister(pid: Long) {
         entries.remove(pid)
         wake()
     }
 
-    fun start() {
+    override fun start() {
         synchronized(lock) {
             if (!running.compareAndSet(false, true)) return
             val pipe = Os.pipe2(OsConstants.O_CLOEXEC or OsConstants.O_NONBLOCK)
@@ -54,7 +57,7 @@ internal class ProcessReaper @Inject constructor() {
         }
     }
 
-    fun stop() {
+    override fun stop() {
         synchronized(lock) {
             if (!running.compareAndSet(true, false)) return
             wake()
