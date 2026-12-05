@@ -37,7 +37,7 @@ import androidx.room.PrimaryKey
         Index(value = ["pluginPackageName", "capability"], unique = true),
     ],
 )
-internal data class CapabilityGrantEntity(
+public data class CapabilityGrantEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val pluginPackageName: String,
     val capability: String,

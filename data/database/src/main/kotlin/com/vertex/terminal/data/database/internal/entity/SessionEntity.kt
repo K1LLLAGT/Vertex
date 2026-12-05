@@ -17,7 +17,7 @@ import androidx.room.PrimaryKey
  * applied deliberately to preserve audit history.
  */
 @Entity(tableName = "sessions")
-internal data class SessionEntity(
+public data class SessionEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     /** References [ShellProfileEntity.id]; no FK constraint — history must survive profile deletion. */
     val profileId: Long,

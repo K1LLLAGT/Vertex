@@ -31,7 +31,7 @@ import androidx.room.PrimaryKey
         Index(value = ["category"]),
     ],
 )
-internal data class AuditEventEntity(
+public data class AuditEventEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     /** "security" | "package" | "plugin" | "session" | "settings" */
     val category: String,

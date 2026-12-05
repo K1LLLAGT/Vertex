@@ -18,7 +18,7 @@ import androidx.room.PrimaryKey
     tableName = "shell_profiles",
     indices = [Index(value = ["name"], unique = true)],
 )
-internal data class ShellProfileEntity(
+public data class ShellProfileEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
     val shellPath: String,

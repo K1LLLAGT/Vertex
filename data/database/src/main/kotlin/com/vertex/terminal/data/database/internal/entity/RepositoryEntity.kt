@@ -19,7 +19,7 @@ import androidx.room.PrimaryKey
  * GPG/RSA key used to sign the repository's Release file, if pinned.
  */
 @Entity(tableName = "repositories")
-internal data class RepositoryEntity(
+public data class RepositoryEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
     val url: String,

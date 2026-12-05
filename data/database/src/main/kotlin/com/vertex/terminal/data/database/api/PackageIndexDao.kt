@@ -43,29 +43,38 @@ public interface PackageIndexDao {
     public suspend fun getByName(packageName: String): List<PackageIndexEntryEntity>
 
     /**
-     * Full-text search over package names and descriptions using a LIKE pattern.
+     * Full-text search over package names and descriptions.
      *
-     * [query] should be a user-supplied search term. The implementation
-     * wraps it in `%…%` wildcards. For large indexes this is acceptable because:
+     * [query] must already be escaped: `%` → `\%`, `_` → `\_`. The caller
+     * (typically a ViewModel or use-case) is responsible for calling
+     * [escapeForLike] before passing the user's input here. The SQL uses
+     * `ESCAPE '\'` so SQLite treats the backslash-prefixed characters literally.
+     *
+     * For large indexes this is acceptable because:
      * - The package index is small (< 10 000 rows on typical setups)
      * - The [PackageIndexEntryEntity.packageName] column is indexed
      *
      * Results are ordered by exact package-name match first, then alphabetically.
      *
-     * @param query raw search term; must not contain `%` or `_` wildcard characters
-     *              (they will match literally due to the wrapping done here).
+     * @param query escaped search term (see [escapeForLike])
      */
     @Query(
         """
         SELECT * FROM package_index
-        WHERE packageName LIKE '%' || :query || '%'
-           OR description LIKE '%' || :query || '%'
+        WHERE packageName LIKE '%' || :query || '%' ESCAPE '\'
+           OR description LIKE '%' || :query || '%' ESCAPE '\'
         ORDER BY
             CASE WHEN packageName = :query THEN 0 ELSE 1 END,
             packageName ASC
         """,
     )
     public suspend fun search(query: String): List<PackageIndexEntryEntity>
+
+    public companion object {
+        /** Escapes SQLite LIKE wildcards in [raw] so they match literally. */
+        public fun escapeForLike(raw: String): String =
+            raw.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    }
 
     // -------------------------------------------------------------------------
     // Mutations

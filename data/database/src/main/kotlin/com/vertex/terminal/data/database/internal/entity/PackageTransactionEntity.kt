@@ -30,7 +30,7 @@ import androidx.room.PrimaryKey
  * [packages] is a JSON array of package names involved in this transaction.
  */
 @Entity(tableName = "package_transactions")
-internal data class PackageTransactionEntity(
+public data class PackageTransactionEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     /** "install" | "remove" | "upgrade" | "purge" */
     val operation: String,

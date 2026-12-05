@@ -17,7 +17,7 @@ import androidx.room.PrimaryKey
  * plugin has not provided one or the cache has not been populated yet.
  */
 @Entity(tableName = "plugins")
-internal data class PluginEntity(
+public data class PluginEntity(
     @PrimaryKey val packageName: String,
     val displayName: String,
     val version: String,

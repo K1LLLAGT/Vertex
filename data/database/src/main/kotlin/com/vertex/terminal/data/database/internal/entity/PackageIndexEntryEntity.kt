@@ -25,7 +25,7 @@ import androidx.room.PrimaryKey
         Index(value = ["repositoryId"]),
     ],
 )
-internal data class PackageIndexEntryEntity(
+public data class PackageIndexEntryEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val repositoryId: Long,
     val packageName: String,
