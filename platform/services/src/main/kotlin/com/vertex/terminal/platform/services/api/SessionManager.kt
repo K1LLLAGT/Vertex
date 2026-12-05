@@ -2,6 +2,7 @@ package com.vertex.terminal.platform.services.api
 
 import com.vertex.terminal.core.api.id.SessionId
 import com.vertex.terminal.core.api.result.Outcome
+import com.vertex.terminal.engine.pty.api.PtyProcess
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -48,4 +49,10 @@ public interface SessionManager {
      * Returns after signalling all sessions; does not wait for processes to exit.
      */
     public suspend fun closeAllSessions()
+
+    /**
+     * Returns the [PtyProcess] backing the session identified by [id], or `null` if the session
+     * does not exist or has already exited.
+     */
+    public fun getProcess(id: SessionId): PtyProcess?
 }

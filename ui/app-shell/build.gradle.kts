@@ -17,6 +17,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(projects.core)
     implementation(projects.engine.terminalView)
+    implementation(projects.platform.androidIntegration)
     implementation(projects.platform.services)
     implementation(projects.ui.theme)
 }

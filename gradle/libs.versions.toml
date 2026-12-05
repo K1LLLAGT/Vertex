@@ -71,6 +71,7 @@ room-testing = { group = "androidx.room", name = "room-testing", version.ref = "
 
 # Data - DataStore / Proto
 datastore = { group = "androidx.datastore", name = "datastore", version.ref = "datastore" }
+datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 protobuf-kotlin-lite = { group = "com.google.protobuf", name = "protobuf-kotlin-lite", version.ref = "protobuf" }
 
 # Network

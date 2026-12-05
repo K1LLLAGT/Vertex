@@ -12,6 +12,7 @@ import com.vertex.terminal.data.database.internal.entity.SessionEntity
 import com.vertex.terminal.data.database.internal.entity.ShellProfileEntity
 import com.vertex.terminal.engine.pty.api.ExitStatus
 import com.vertex.terminal.engine.pty.api.ProcessLifecycle
+import com.vertex.terminal.engine.pty.api.PtyProcess
 import com.vertex.terminal.engine.pty.api.WindowSize
 import com.vertex.terminal.engine.shell.api.LaunchRequest
 import com.vertex.terminal.engine.shell.api.ShellLauncher
@@ -138,6 +139,8 @@ internal class SessionManagerImpl @Inject constructor(
             closeSession(id)
         }
     }
+
+    override fun getProcess(id: SessionId): PtyProcess? = activeSessions[id]?.process
 
     private fun onProcessExit(id: SessionId, exitStatus: ExitStatus) {
         val active = activeSessions.remove(id) ?: return

@@ -68,6 +68,7 @@ public fun AppShell(
         if (sessionId != null) {
             TerminalScreen(
                 sessionId = sessionId,
+                sessionManager = viewModel.sessionManager,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
