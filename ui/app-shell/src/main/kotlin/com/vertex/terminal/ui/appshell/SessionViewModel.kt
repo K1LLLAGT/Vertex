@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
 @HiltViewModel
@@ -32,6 +33,10 @@ public class SessionViewModel @Inject constructor(
     private val _activeSessionId = MutableStateFlow<SessionId?>(null)
     public val activeSessionId: StateFlow<SessionId?> = _activeSessionId.asStateFlow()
 
+    // Guards against the auto-create firing more than once if the sessions StateFlow
+    // emits empty multiple times before the first session is committed.
+    private val initialSessionCreated = AtomicBoolean(false)
+
     init {
         // Keep activeSessionId pointing to a valid session, and auto-create the first session.
         sessions.onEach { list ->
@@ -39,7 +44,9 @@ public class SessionViewModel @Inject constructor(
             when {
                 list.isEmpty() -> {
                     _activeSessionId.value = null
-                    createSession()
+                    if (initialSessionCreated.compareAndSet(false, true)) {
+                        createSession()
+                    }
                 }
                 list.none { it.id == current } -> {
                     _activeSessionId.value = list.first().id
