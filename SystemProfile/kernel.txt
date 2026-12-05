@@ -1,0 +1,1 @@
+Linux localhost 6.1.162-android14-11-34343818-abS928USQS6EZK1 #1 SMP PREEMPT Fri Nov  6 06:38:40 UTC 2026 aarch64 Android
