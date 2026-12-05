@@ -12,6 +12,8 @@ public data class Package(
     public val longDescription: String,
     public val depends: List<String>,
     public val conflicts: List<String>,
+    public val replaces: List<String>,
+    public val provides: List<String>,
     public val homepage: String,
     public val filename: String,
     public val sha256: String,
