@@ -19,7 +19,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 public class SessionViewModel @Inject constructor(
-    private val sessionManager: SessionManager,
+    public val sessionManager: SessionManager,
 ) : ViewModel() {
 
     public val sessions: StateFlow<List<SessionInfo>> = sessionManager
