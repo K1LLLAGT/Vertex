@@ -9,3 +9,6 @@ captures/
 *.keystore
 *.jks
 .DS_Store
+
+# Device network identifiers: never commit
+SystemProfile/wifi.json
