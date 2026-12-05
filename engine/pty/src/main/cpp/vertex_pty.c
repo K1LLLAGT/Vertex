@@ -273,7 +273,14 @@ Java_com_vertex_terminal_engine_pty_internal_NativePty_nativeSpawn(
         if (slave_fd > STDERR_FILENO) close(slave_fd);
         close(master_fd);
 
-        sys_close_range(3, UINT_MAX, 0);
+        // Close stray fds but keep status_pipe[1] alive for execve-failure
+        // reporting. O_CLOEXEC on status_pipe[1] closes it automatically on a
+        // successful execve; we only need it if execve fails below.
+        unsigned int sp1 = (unsigned int) status_pipe[1];
+        if (sp1 > 3)
+            sys_close_range(3, sp1 - 1, 0);
+        if (sp1 < UINT_MAX)
+            sys_close_range(sp1 + 1, UINT_MAX, 0);
 
         // chdir failures are non-fatal: a missing cwd is left for the shell
         // to surface in its own startup error path.

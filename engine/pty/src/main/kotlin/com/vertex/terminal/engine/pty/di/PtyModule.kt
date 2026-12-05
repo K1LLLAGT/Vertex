@@ -1,7 +1,6 @@
 package com.vertex.terminal.engine.pty.di
 
 import com.vertex.terminal.engine.pty.api.PtySpawner
-import com.vertex.terminal.engine.pty.internal.ProcessReaper
 import com.vertex.terminal.engine.pty.internal.PtySpawnerImpl
 import dagger.Binds
 import dagger.Module
