@@ -27,7 +27,7 @@ Vertex/
 ├── gradle/
 │   ├── libs.versions.toml            version catalog (02 §3)
 │   ├── verification-metadata.xml     dependency checksums and signatures (07 §11)
-│   └── wrapper/                      Gradle 9.6 wrapper
+│   └── wrapper/                      Gradle 9.9.3 wrapper
 ├── gradlew, gradlew.bat
 ├── build-logic/                      included build with convention plugins (02 §2)
 │   ├── settings.gradle.kts
@@ -139,10 +139,12 @@ engine/pty/src/main/
 data/database/
 ├── schemas/com.vertex.terminal.data.database.VertexDatabase/   exported Room schemas, one JSON per version (committed)
 └── src/main/kotlin/com/vertex/terminal/data/database/
-    ├── api/                          VertexDatabase, DAO interfaces per table group
-    ├── internal/entity/              entities: session, profile, repository, package_index_cache,
+    ├── api/                          VertexDatabaseAccess, VertexDatabaseFactory, model/, store/
+    ├── internal/                     VertexDatabase, VertexMigrations (no destructive fallback), mappers
+    ├── internal/entity/              entities: profile (+ environment), session, repository, package_index_cache,
     │                                 package_transaction, plugin, capability_grant, audit_event
-    ├── internal/migration/           explicit migrations (no destructive fallback)
+    ├── internal/dao/                 Room DAOs
+    ├── internal/store/               store implementations
     └── di/
 ```
 

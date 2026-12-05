@@ -66,5 +66,11 @@ App name and display name **Vertex**; tagline **Terminal Without Limits**; defau
 ### ADR-018 One application ID for every build type — Accepted
 Because the ID is compiled into every package (ADR-005), debug builds do not use an `applicationIdSuffix`. Debug and release cannot be installed side by side; a debug build replaces a release build only after uninstalling (different signing keys). This is the same constraint Termux has.
 
-### ADR-019 Toolchain — Proposed
-AGP 9.5 (built-in Kotlin, new DSL), Gradle 9.6, JDK 21 toolchain, KSP for Room and Hilt (no kapt, which built-in Kotlin does not support), NDK r28 (16 KB-aligned by default), CMake for `:engine:pty`. Versions are pinned in the version catalog in Phase 3 and updated deliberately.
+### ADR-019 Toolchain — Accepted (Phase 2 approval, 2026-12-05)
+AGP 9.5 (built-in Kotlin, new DSL), Gradle 9.9 (AGP 9.5 needs at least 9.6), JDK 21 toolchain, KSP for Room and Hilt (no kapt, which built-in Kotlin does not support), NDK r28 (16 KB-aligned by default), CMake for `:engine:pty`. Versions are pinned in the version catalog in Phase 3 and updated deliberately.
+
+### ADR-020 Room 2.8 for the database layer; Room 3 later — Proposed (Phase 3)
+Room 3.0 is stable (3.0.3) but changes packages (`androidx.room3`), drops SupportSQLite and requires a `SQLiteDriver`. Phase 3 was written where the Google Maven repository was unreachable, so its APIs could not be checked against a compiler. Vertex uses Room 2.8 (maintenance releases continue) behind its own store interfaces, so moving to Room 3 later changes only `:data:database`'s internals. Revisit once builds run in the Vertex environment.
+
+### ADR-021 Stores, not DAOs, are the database's public API — Accepted (Phase 3)
+Entities and DAOs are `internal` to `:data:database`. Other modules use store interfaces (`ProfileStore`, `SessionStore`, …) that return immutable records and typed errors. This keeps Room out of every other module's classpath API and enforces invariants (one default profile, audit log cap, HTTPS-only repositories) in one place. Room generates Java sources (`room.generateKotlin=false`) so its generated code can implement `internal` classes.

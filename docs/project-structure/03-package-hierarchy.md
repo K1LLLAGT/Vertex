@@ -100,12 +100,15 @@ di
 
 ### `:data:database` — `com.vertex.terminal.data.database`
 ```
-api               VertexDatabase, DAO interfaces: SessionDao, ProfileDao, RepositoryDao,
-                  PackageIndexDao, PackageTransactionDao, PluginDao, CapabilityGrantDao, AuditEventDao
+api               VertexDatabaseAccess, VertexDatabaseFactory
+api.model         immutable records and drafts (ProfileRecord, SessionRecord, RepositoryRecord, …)
+api.store         store interfaces: ProfileStore, SessionStore, RepositoryStore, PackageIndexStore,
+                  PackageTransactionStore, PluginStore, AuditLogStore, with typed errors
+internal          VertexDatabase (Room), VertexMigrations, entity↔record mappers
 internal.entity   one entity per table
-internal.convert  type converters
-internal.migration
-di
+internal.dao      Room DAOs (internal)
+internal.store    Room-backed store implementations
+di                DatabaseModule (provides the access object and each store)
 ```
 
 ### `:data:storage` — `com.vertex.terminal.data.storage`

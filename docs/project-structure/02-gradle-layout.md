@@ -4,7 +4,7 @@
 
 | Item | Version / setting | Note |
 |------|-------------------|------|
-| Gradle | 9.6 (wrapper) | Minimum for AGP 9.5 |
+| Gradle | 9.9.3 (wrapper) | AGP 9.5 needs at least 9.6 |
 | Android Gradle Plugin | 9.5.x | Built-in Kotlin and the new DSL are on by default; `org.jetbrains.kotlin.android` is not applied |
 | Kotlin | Bundled with AGP (2.2.10 or later), K2 compiler | Pure JVM modules apply `org.jetbrains.kotlin.jvm` at the same version |
 | JDK | 21 toolchain | AGP needs ≥ 17 |

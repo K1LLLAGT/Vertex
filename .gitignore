@@ -12,3 +12,8 @@ captures/
 
 # Device network identifiers: never commit
 SystemProfile/wifi.json
+
+# Local build configuration and Kotlin caches
+local.properties
+.kotlin/
+*.hprof

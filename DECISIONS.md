@@ -28,4 +28,6 @@ Full records with context and consequences: [docs/architecture/08-decision-recor
 | 016 | Termux compatibility by rebuilding packages | Accepted |
 | 017 | Branding: Vertex, "Terminal Without Limits", `vertex@android:~$` | Accepted |
 | 018 | One application ID for every build type | Accepted |
-| 019 | Toolchain: AGP 9.5, Gradle 9.6, JDK 21, KSP, NDK r28 | Proposed (Phase 2) |
+| 019 | Toolchain: AGP 9.5, Gradle 9.9, JDK 21, KSP, NDK r28 | Accepted (Phase 2 approval) |
+| 020 | Room 2.8 now, Room 3 later behind store interfaces | Proposed (Phase 3) |
+| 021 | Store interfaces are the database's public API | Accepted (Phase 3) |

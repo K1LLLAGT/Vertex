@@ -69,7 +69,7 @@ flowchart TB
 | Kotlin ↔ native (`:engine:pty`) | Primitive arrays, strings, file descriptors wrapped as `ParcelFileDescriptor` | Kotlin objects, callbacks from native threads into the JVM |
 | App ↔ shell processes | PTY bytes; CLI bridge requests over the Unix socket | Binder, shared memory |
 | App ↔ plugins | AIDL from `:sdk:plugin-api` only, capability-checked | Any Vertex class; any code loading |
-| Room ↔ rest | DAO interfaces in `:data:database` `api` | Entities (kept `internal`; DAOs return `api` models) |
+| Room ↔ rest | Store interfaces in `:data:database` `api` returning immutable records | Entities and DAOs (both `internal`) |
 
 ## 3. Who owns which Android components
 
